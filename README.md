@@ -256,6 +256,7 @@ Feedstock Maintainers
 =====================
 
 * [@aaltay](https://github.com/aaltay/)
+* [@pb01ka](https://github.com/pb01ka/)
 * [@sodre](https://github.com/sodre/)
 * [@xylar](https://github.com/xylar/)
 
