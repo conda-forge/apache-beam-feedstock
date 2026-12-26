@@ -91,7 +91,7 @@ outputs:
         - pillow >=12.1.1,<14
         - pymongo >=3.8.0,<5.0.0
         - proto-plus >=1.7.1,<2
-        - protobuf >=3.20.3,<7.0.0.dev0,!=4.0.*,!=4.21.*,!=4.22.0,!=4.23.*,!=4.24.*
+        - protobuf >=3.20.3,<8.0.0.dev0,!=4.0.*,!=4.21.*,!=4.22.0,!=4.23.*,!=4.24.*
         - python-dateutil >=2.8.0,<3
         - pytz >=2018.3
         - requests >=2.32.4,<3.0.0
@@ -99,8 +99,8 @@ outputs:
         - typing_extensions >=3.7.0
         - zstandard >=0.18.0,<1
         - pyyaml >=3.12,<7.0.0
-        - beartype >=0.21.0,<0.23.0
-        - pyarrow >=14.0.1,<26.0.0
+        - beartype >=0.21.0,<0.24.0
+        - pyarrow >=14.0.1,<27.0.0
     tests:
       - python:
           imports:
@@ -212,7 +212,7 @@ outputs:
         - google-cloud-videointelligence >=2.0,<3
         - google-cloud-vision >=2,<4
         - google-cloud-recommendations-ai >=0.1.0,<0.11.0
-        - google-cloud-aiplatform >=1.26.0,<2.0
+        - google-cloud-aiplatform >=1.26.0,<3.0
         - cloud-sql-python-connector >=1.18.2,<2.0.0
         - python-tds >=1.16.1
         - pg8000 >=1.31.5
