@@ -145,10 +145,10 @@ outputs:
           pip_check: true
       - script:
           - pytest test.py
+          - beam --help
         requirements:
           run:
             - pytest
-            - beam --help
         files:
           recipe:
             - test.py
