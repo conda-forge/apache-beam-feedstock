@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: apache-beam
-  version: "2.78.0"
+  version: "2.79.0"
   noarch_build: linux and x86_64 and python == ${{ python_min }}
 
 recipe:
@@ -11,7 +11,7 @@ recipe:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/apache_beam-${{ version }}.tar.gz
-  sha256: 88c7a003d6cd89c15320c46f33b73e59ef71c6794be78e70aed158a3ca2db9c6
+  sha256: b664c128043dc66e583070eed707a9af659113afe25b2c5f4f7290ad47beef37
 
 build:
   skip: win or python >= "3.15"
@@ -91,7 +91,7 @@ outputs:
         - pillow >=12.1.1,<14
         - pymongo >=3.8.0,<5.0.0
         - proto-plus >=1.7.1,<2
-        - protobuf >=3.20.3,<7.0.0.dev0,!=4.0.*,!=4.21.*,!=4.22.0,!=4.23.*,!=4.24.*
+        - protobuf >=3.20.3,<8.0.0.dev0,!=4.0.*,!=4.21.*,!=4.22.0,!=4.23.*,!=4.24.*
         - python-dateutil >=2.8.0,<3
         - pytz >=2018.3
         - requests >=2.32.4,<3.0.0
@@ -99,8 +99,8 @@ outputs:
         - typing_extensions >=3.7.0
         - zstandard >=0.18.0,<1
         - pyyaml >=3.12,<7.0.0
-        - beartype >=0.21.0,<0.23.0
-        - pyarrow >=14.0.1,<26.0.0
+        - beartype >=0.21.0,<0.24.0
+        - pyarrow >=14.0.1,<27.0.0
     tests:
       - python:
           imports:
@@ -145,6 +145,7 @@ outputs:
           pip_check: true
       - script:
           - pytest test.py
+          - beam --help
         requirements:
           run:
             - pytest
@@ -212,7 +213,7 @@ outputs:
         - google-cloud-videointelligence >=2.0,<3
         - google-cloud-vision >=2,<4
         - google-cloud-recommendations-ai >=0.1.0,<0.11.0
-        - google-cloud-aiplatform >=1.26.0,<2.0
+        - google-cloud-aiplatform >=1.26.0,<3.0
         - cloud-sql-python-connector >=1.18.2,<2.0.0
         - python-tds >=1.16.1
         - pg8000 >=1.31.5
@@ -266,6 +267,9 @@ outputs:
         - azure-storage-blob >=12.3.2,<13
         - azure-core >=1.7.0,<2
         - azure-identity >=1.12.0,<2
+        # avoid old msal_extensions 0.3.0, whose pip metadata pins
+        # portalocker~=1.0 and fails `pip check` against newer portalocker
+        - msal_extensions >=1.2.0,<2
     tests:
       - python:
           imports:
@@ -337,8 +341,9 @@ outputs:
         - virtualenv-clone >=0.5,<1.0
         - jsonschema >=4.0.0,<5.0.0
         - pandas >=2.2.2,<2.4
-        # upstream 2.75.0 swapped js2py for quickjs-ng, which is not available on
-        # conda-forge, so the yaml JS UDF runtime is omitted here
+        # quickjs-ng is omitted because conda-forge has no osx-arm64 or
+        # linux-aarch64 build of it, so this noarch package could not be
+        # installed there. Only JavaScript UDFs in Beam YAML need it.
     tests:
       - python:
           imports:
@@ -461,3 +466,4 @@ extra:
     - sodre
     - aaltay
     - xylar
+    - pb01ka
