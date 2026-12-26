@@ -148,6 +148,7 @@ outputs:
         requirements:
           run:
             - pytest
+            - beam --help
         files:
           recipe:
             - test.py
