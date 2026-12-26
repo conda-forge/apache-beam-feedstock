@@ -340,8 +340,9 @@ outputs:
         - virtualenv-clone >=0.5,<1.0
         - jsonschema >=4.0.0,<5.0.0
         - pandas >=2.2.2,<2.4
-        # upstream 2.75.0 swapped js2py for quickjs-ng, which is not available on
-        # conda-forge, so the yaml JS UDF runtime is omitted here
+        # quickjs-ng is omitted because conda-forge has no osx-arm64 or
+        # linux-aarch64 build of it, so this noarch package could not be
+        # installed there. Only JavaScript UDFs in Beam YAML need it.
     tests:
       - python:
           imports:
